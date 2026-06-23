@@ -1,0 +1,6 @@
+print("Hello first git learning")
+print("This line is added ")
+print("This is again added to check")
+print("This is adding to raise a pr")
+print("pr is raised by comapring main branch and the new  branch")
+print("RAISING A PR")
