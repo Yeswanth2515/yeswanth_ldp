@@ -1,0 +1,177 @@
+#headings{
+    border: 2px solid black;
+    margin: 50px;
+    padding: 20px; 
+    display: flex;
+    justify-content: space-between;
+    border-radius: 20px;
+    align-items: center;
+}
+h1{
+    color: blue;
+    font-weight:700;
+    text-shadow: 2px 2px 5px grey;
+}
+p{
+    color: green;
+    font-size: 2rem;
+}
+.text{
+    text-align:center;
+    color:blue;
+}
+#intro{
+    color:orange !important;
+}
+h2{
+    color: purple;
+}
+#why{
+    background-color: lightblue;
+    border: 2px solid red;
+    padding: 20px;
+    width: auto;
+    margin: 50px;
+    transition: 0.3s;
+}
+#why:hover{
+    box-shadow: 0 0 20px gray;
+}
+.title{
+    color: red;
+}
+body{
+    background-color: lightyellow;
+    font-family: Verdana;
+}
+
+
+header{
+    text-align: center;
+    border: 2px solid black;
+    padding: 20px ;
+    margin: 50px;
+    border-radius: 20px;
+    height:100px;
+}
+#links{
+    text-align: center;
+}
+a{  color:black;
+    text-decoration: none;
+}
+a:hover{
+    color: red;
+    font-size: 20px;
+    transform: scale(1.2);
+
+}
+a:active{
+    color:green;
+    font-size: 20px;
+}
+input:focus{
+    background-color: lightyellow;
+}
+nav {
+    background-color: black;
+    justify-content: space-evenly;
+    border: 2px solid black;
+    border-radius: 20px;
+    display: flex; 
+    padding: 10px;
+    margin: 50px;
+    position: sticky;
+    top: 0;
+    width: 1375px;
+}
+nav a{
+    color: green;
+    transition: 1s;
+}
+
+input[type="text"]{
+    background-color: lightblue;
+}
+img{
+    transition: 1s;
+    display: block;
+    margin: auto;
+}
+img:hover{
+    transform: translateX(20px);
+    cursor: pointer;
+}
+#figcap{
+    text-align: center;
+}
+#aud,#vid{
+    display: block;
+    margin: auto;
+}
+#vid:hover{
+    transition: 0.5s;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+li:first-child{
+    color: red;
+}
+li:last-child{
+    color: green;
+}
+li:nth-child(2){
+    color: blue;
+}
+table{
+    background-color: white;
+}
+#th{
+    text-align: left;
+}
+tr:nth-child(even){
+    color: red;
+}
+.demo{
+    width: 200px;
+    height: 50px;
+    margin: 50px;
+    border: 2px solid black;
+    overflow: auto;
+}
+#cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    border: 1px solid black;
+    margin: 10px;
+}
+.card{
+    text-align: center;
+    border:1px solid black;
+    padding: 20px;
+    margin: 10px;
+    background-color: rgb(100, 205, 100);
+}
+.card:hover{
+    color: red;
+    transition: 0.5s;
+    transform: scale(1.02);
+    cursor: pointer;
+}
+.box1{
+    box-sizing: content-box;
+    width: 200px;
+    padding: 20px;
+    border: 10px solid black;
+    background: lightblue;
+    margin-bottom: 20px;
+}
+
+.box2{
+    box-sizing: border-box;
+    width: 200px;
+    padding: 20px;
+    border: 10px solid black;
+    background: lightgreen;
+}
