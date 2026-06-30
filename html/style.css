@@ -89,7 +89,39 @@ nav a{
     color: green;
     transition: 1s;
 }
+.flex-box,
+.inline-flex-box{
+    border:2px solid red;
+    margin:20px;
+}
 
+.flex-box div,
+.inline-flex-box div{
+    background-color:lightblue;
+    padding:15px;
+    margin:5px;
+}
+
+.flex-box{
+    display:flex;
+    height: 300px;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    /* flex-flow: row wrap; */
+    width: 300px;
+}
+.flex-box div:nth-child(2){
+    /* flex-grow:1; */
+    text-align: center;
+    /* flex-shrink: 1; */
+    /* flex-basis: 200px; */
+    flex:1 1 100px;
+}
+
+.inline-flex-box{
+    display:inline-flex;
+}
 input[type="text"]{
     background-color: lightblue;
 }
