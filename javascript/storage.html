@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Storage</title>
+</head>
+<body>
+
+    <h1>Browser Storage </h1>
+
+    <div class="container">
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter your name"
+        >
+
+        <hr>
+
+        <h2>Local Storage</h2>
+
+        <button id="localSave">Save</button>
+        <button id="localGet">Get</button>
+        <button id="localDelete">Delete</button>
+
+        <hr>
+
+        <h2>Session Storage</h2>
+
+        <button id="sessionSave">Save</button>
+        <button id="sessionGet">Get</button>
+        <button id="sessionDelete">Delete</button>
+
+        <hr>
+
+        <h2>Cookies</h2>
+
+        <button id="cookieSave">Save</button>
+        <button id="cookieGet">Get</button>
+        <button id="cookieDelete">Delete</button>
+
+        <hr>
+
+        <h2>IndexedDB</h2>
+
+        <button id="dbSave">Save</button>
+        <button id="dbGet">Get</button>
+        <button id="dbDelete">Delete</button>
+
+
+        <hr>
+
+        <h2>Output</h2>
+
+        <p id="output">No Data</p>
+
+    </div>
+    <h1>Score Counter</h1>
+    <p id="local">Local Score : 0</p>
+    <p id="session">Session Score : 0</p>
+    <button id="increment">Increment</button>
+
+    <script src="storage.js"></script>
+
+</body>
+</html>
