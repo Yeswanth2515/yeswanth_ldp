@@ -18,6 +18,20 @@ const dbSave = document.getElementById("dbSave");
 const dbGet = document.getElementById("dbGet");
 const dbDelete = document.getElementById("dbDelete");
 
+
+let db;
+const request = indexedDB.open("StudentDB", 1);
+request.onupgradeneeded = function(event){
+    db = event.target.result;
+    db.createObjectStore("students", {
+        keyPath: "id"
+    });
+};
+request.onsuccess = function(event){
+    db = event.target.result;
+    console.log("Database Opened");
+};
+
 localSave.addEventListener('click',()=>{
     const name=input.value;
     localStorage.setItem("username", name);
@@ -65,6 +79,38 @@ cookieDelete.addEventListener('click',()=>{
     document.cookie='username=;max-age=0';
     output.innerText='Cookie deleted'
 })
+dbSave.addEventListener("click", () => {
+    const transaction = db.transaction(
+        "students",
+        "readwrite"
+    );
+    const store = transaction.objectStore("students");
+    store.put({
+        id: 1,
+        name: input.value
+    });
+    output.innerText = "Saved";
+});
+dbGet.addEventListener("click", () => {
+    const transaction = db.transaction(
+        "students",
+        "readonly"
+    );
+    const store = transaction.objectStore("students");
+    const request = store.get(1);
+    request.onsuccess = function(){
+        output.innerText = request.result.name;
+    };
+});
+dbDelete.addEventListener("click", () => {
+    const transaction = db.transaction(
+        "students",
+        "readwrite"
+    );
+    const store = transaction.objectStore("students");
+    store.delete(1);
+    output.innerText = "Deleted";
+});
 
 
 const localScore=document.getElementById('local')
