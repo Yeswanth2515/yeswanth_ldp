@@ -320,23 +320,23 @@
 // order();
 
 /////////////////////////////////////////////////////////////////PROMISEMETHODS//////////////////////////////
-const promise1 = new Promise((resolve) => {
-    setTimeout(() => {
-        resolve("HTML");
-    }, 2000);
-});
+// const promise1 = new Promise((resolve) => {
+//     setTimeout(() => {
+//         resolve("HTML");
+//     }, 2000);
+// });
 
-const promise2 = new Promise((resolve) => {
-    setTimeout(() => {
-        resolve("CSS");
-    }, 1000);
-});
+// const promise2 = new Promise((resolve) => {
+//     setTimeout(() => {
+//         resolve("CSS");
+//     }, 1000);
+// });
 
-const promise3 = new Promise((resolve) => {
-    setTimeout(() => {
-        resolve("JavaScript");
-    }, 3000);
-});
+// const promise3 = new Promise((resolve) => {
+//     setTimeout(() => {
+//         resolve("JavaScript");
+//     }, 3000);
+// });
 ///////////////////////////////////////////////////////////PROMISEALL////////////////////////////
 // Promise.all([promise1, promise2, promise3])
 //     .then((result) => {
@@ -388,3 +388,11 @@ const promise3 = new Promise((resolve) => {
 // .then((results) => {
 //     console.log(results);
 // });
+const likecnt=document.getElementById("likeCount")
+const likeButtonn=document.getElementById('likeBtn')
+let likes=0
+likeButtonn.addEventListener('click',()=>{
+    likes++;
+    likecnt.textContent=`Likes:${likes}`
+})
+

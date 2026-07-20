@@ -1,0 +1,31 @@
+.slider-section {
+  margin: 24px 0;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.slider-title {
+  color: white;
+  font-weight: 600;
+}
+
+.reset-btn {
+  background: none;
+  border: none;
+  color: #4f8dfd;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.selected-amount {
+  margin-top: 12px;
+  color: #9ca3af;
+  font-size: 14px;
+}
