@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "name": "Uday",
+      "email": "uday@zemoso.com",
+      "role": "Developer",
+      "phone": "9876543210",
+      "address": "Hyderabad",
+      "department": "Engineering",
+      "salary": 85000,
+      "joiningDate": "2023-06-15",
+      "experience": 3,
+      "bloodGroup": "O+",
+      "manager": "Ravi Kumar",
+      "gender": "Male",
+      "id": "1"
+    },
+    {
+      "name": "Gopi Chand",
+      "email": "Gopi@zemoso.com",
+      "role": "Developer",
+      "id": "2"
+    },
+    {
+      "name": "Abhinav",
+      "email": "abhinav@zemoso.com",
+      "role": "UI ",
+      "id": "3"
+    },
+    {
+      "name": "yeswanth",
+      "email": "yeswanth@zemoso.com",
+      "role": "Dev intern",
+      "id": "jkfq-nORRxE"
+    },
+    {
+      "name": "Dhanya",
+      "email": "Dhanya@cognizant.com",
+      "role": "Data Analyst",
+      "id": "GO9ynYg_7to"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -10,15 +10,20 @@
     "preview": "vite preview",
     "storybook": "node ./node_modules/storybook/dist/bin/dispatcher.js dev -p 6006",
     "build-storybook": "node ./node_modules/storybook/dist/bin/dispatcher.js build",
-    "hello": "node -v"
+    "hello": "node -v",
+    "server": "json-server --watch db.json --port 3001"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
+    "axios": "^1.18.1",
+    "json-server": "^1.0.0-beta.15",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.82.0",
+    "react-router-dom": "^7.18.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",

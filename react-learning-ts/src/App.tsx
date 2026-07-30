@@ -201,13 +201,12 @@
 // }
 // export default App;
 
-// import StateManagementAssignment from "./components/Hooks/StateManagementAssignment";
+// import StateManagementAssignment from "./pages/StateManagement/StateManagement";
 
-// function App(){
-//   return (
-//     <StateManagementAssignment/>
-//   )
+// function App() {
+//   return <StateManagementAssignment />;
 // }
+
 // export default App;
 
 
@@ -221,17 +220,193 @@
 // export default App;
 
 
-import Filter from "./components/organisms/Filter/Filter";
-import { Card } from "@mui/material";
-function App() {
-    return(
-      <Card sx={{width:200}}>
-        <Filter />
-      </Card>
+// import Filter from "./components/organisms/Filter/Filter";
+// import { Card } from "@mui/material";
+// function App() {
+//     return(
+//       <Card sx={{width:200}}>
+//         <Filter />
+//       </Card>
       
-    )
+//     )
      
+// }
+// export default App;
+
+
+// import UseContextDemo from "./components/Hooks/useContext/UseContextDemo";
+
+// function App() {
+//   return <UseContextDemo />;
+// }
+
+// export default App;
+
+// import UseMemoDemo from "./components/Hooks/useMemo/UseMemoDemo";
+
+// function App() {
+//   return <UseMemoDemo />;
+// }
+
+// export default App;
+
+// import UseCallbackDemo from "./components/Hooks/useCallback/UseCallbackDemo";
+
+// function App() {
+//   return <UseCallbackDemo />;
+// }
+
+// export default App;
+
+
+
+// import CounterDemo from "./components/Hooks/CustomHooks/CounterDemo";
+
+// function App() {
+//   return <CounterDemo />;
+// }
+
+// export default App;
+
+// import CounterWithReducer from "./components/Hooks/useReducer/CounterWithReducer";
+
+// function App() {
+//   return <CounterWithReducer />;
+// }
+
+// export default App;
+
+// import MouseEventsDemo from "./components/EventManagementDemo.tsx/MouseEventsDemo";
+// function App(){
+//   return(
+//     <MouseEventsDemo/>
+//   )
+// }
+// export default App;
+
+
+// import KeyboardEventsDemo from "./components/EventManagementDemo/KeyboardEventsDemo";
+// function App(){
+//   return(
+//     <KeyboardEventsDemo/>
+//   )
+// }
+// export default App;
+
+
+// import KeyboardEventsDemo from "./components/EventManagementDemo/KeyboardEventsDemo";
+// import MouseEventsDemo from "./components/EventManagementDemo/MouseEventsDemo";
+// import FormEventsDemo from "./components/EventManagementDemo/FormEventsDemo";
+// function App(){
+//   return(
+//     <>
+//     <MouseEventsDemo/>
+//     <KeyboardEventsDemo/>
+//     <FormEventsDemo/>
+//     </>
+//   )
+// }
+// export default App;
+// import ControlledComponentDemo from "./components/FormManagementDemo/ControlledComponentDemo";
+// import UncontrolledComponentDemo from "./components/FormManagementDemo/UncontrolledComponentDemo";
+// import FormValidationAndSubmissionDemo from "./components/FormManagementDemo/FormValidationAndSubmissionDemo";
+// import ReactHookFormDemo from "./components/FormManagementDemo/ReactHookFormDemo";
+// function App(){
+//   return(
+//     <>
+//     <ControlledComponentDemo/>
+//     <hr></hr>
+//     <UncontrolledComponentDemo/>
+//     <hr></hr>
+//     <FormValidationAndSubmissionDemo/>
+//     <hr></hr>
+//     <ReactHookFormDemo/>
+//     </>
+//   )
+// }
+// export default App;
+
+
+import ReactRouterDemo from "./ReactRouterDemo/ReactRouterDemo"; 
+
+function App() {
+  return <ReactRouterDemo />;
 }
+
 export default App;
+
+
+// import AxiosDemo from "./ApiHandling/AxiosDemo";
+
+// function App() {
+//   return <AxiosDemo />;
+// }
+
+// export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
