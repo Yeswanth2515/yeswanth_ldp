@@ -1,0 +1,52 @@
+{
+  "contracts": [
+    {
+      "id": 1,
+      "contractName": "Contract 1",
+      "type": "Monthly",
+      "perPayment": "$12,000.25",
+      "termLength": "12 months",
+      "paybackAmount": "$126,000.00"
+    },
+    {
+      "id": 2,
+      "contractName": "Contract 2",
+      "type": "Monthly",
+      "perPayment": "$8,500.00",
+      "termLength": "12 months",
+      "paybackAmount": "$89,250.00"
+    },
+    {
+      "id": 3,
+      "contractName": "Contract 3",
+      "type": "Monthly",
+      "perPayment": "$15,000.00",
+      "termLength": "12 months",
+      "paybackAmount": "$157,500.00"
+    },
+    {
+      "id": 4,
+      "contractName": "Contract 4",
+      "type": "Monthly",
+      "perPayment": "$10,250.00",
+      "termLength": "12 months",
+      "paybackAmount": "$107,625.00"
+    },
+    {
+      "id": 5,
+      "contractName": "Contract 5",
+      "type": "Monthly",
+      "perPayment": "$9,800.00",
+      "termLength": "12 months",
+      "paybackAmount": "$102,900.00"
+    },
+    {
+      "id": 6,
+      "contractName": "Contract 6",
+      "type": "Monthly",
+      "perPayment": "$6,000.00",
+      "termLength": "12 months",
+      "paybackAmount": "$63,000.00"
+    }
+  ]
+}
