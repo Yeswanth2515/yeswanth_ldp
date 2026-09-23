@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.hospitalappointment.dto.DoctorRequest;
 import com.example.hospitalappointment.dto.DoctorResponse;
 import com.example.hospitalappointment.entity.Doctor;
 import com.example.hospitalappointment.service.DoctorService;
@@ -45,7 +46,12 @@ public class DoctorController {
 
     @PostMapping
     public DoctorResponse addDoctor(
-            @RequestBody Doctor doctor) {
+            @RequestBody DoctorRequest request) {
+
+        Doctor doctor = new Doctor(
+                null,
+                request.getName(),
+                request.getSpecialization());
 
         Doctor savedDoctor = doctorService.addDoctor(doctor);
 
@@ -55,7 +61,12 @@ public class DoctorController {
     @PutMapping("/{id}")
     public DoctorResponse updateDoctor(
             @PathVariable Long id,
-            @RequestBody Doctor doctor) {
+            @RequestBody DoctorRequest request) {
+
+        Doctor doctor = new Doctor(
+                id,
+                request.getName(),
+                request.getSpecialization());
 
         Doctor updatedDoctor =
                 doctorService.updateDoctor(id, doctor);

@@ -118,38 +118,41 @@ class DoctorControllerTest {
     }
 
     @Test
-    void shouldUpdateDoctor() throws Exception {
+void shouldUpdateDoctor() throws Exception {
 
-        Doctor updatedDoctor = new Doctor(
-                1L,
-                "Dr. Rajesh Kumar",
-                "Neurologist");
+    Doctor updatedDoctor = new Doctor(
+            1L,
+            "Dr. Rajesh Kumar",
+            "Neurologist");
 
-        when(doctorService.updateDoctor(
-                eq(1L),
-                any(Doctor.class)))
-                .thenReturn(updatedDoctor);
+    when(doctorService.updateDoctor(
+            eq(1L),
+            any(Doctor.class)))
+            .thenReturn(updatedDoctor);
 
-        mockMvc.perform(
-                put("/doctors/1")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(
-                                objectMapper
-                                        .writeValueAsString(
-                                                updatedDoctor)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(1))
-                .andExpect(jsonPath("$.name")
-                        .value("Dr. Rajesh Kumar"))
-                .andExpect(jsonPath("$.specialization")
-                        .value("Neurologist"));
+    String requestBody = """
+            {
+                "name": "Dr. Rajesh Kumar",
+                "specialization": "Neurologist"
+            }
+            """;
 
-        verify(doctorService)
-                .updateDoctor(
-                        eq(1L),
-                        any(Doctor.class));
-    }
+    mockMvc.perform(
+            put("/doctors/1")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(requestBody))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(1))
+            .andExpect(jsonPath("$.name")
+                    .value("Dr. Rajesh Kumar"))
+            .andExpect(jsonPath("$.specialization")
+                    .value("Neurologist"));
 
+    verify(doctorService)
+            .updateDoctor(
+                    eq(1L),
+                    any(Doctor.class));
+}
     @Test
     void shouldDeleteDoctor() throws Exception {
 
