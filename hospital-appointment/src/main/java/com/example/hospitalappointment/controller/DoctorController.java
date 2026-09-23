@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.hospitalappointment.dto.DoctorResponse;
 import com.example.hospitalappointment.entity.Doctor;
 import com.example.hospitalappointment.service.DoctorService;
 
@@ -25,30 +26,53 @@ public class DoctorController {
     }
 
     @GetMapping
-    public List<Doctor> getAllDoctors() {
-        return doctorService.getAllDoctors();
+    public List<DoctorResponse> getAllDoctors() {
+
+        return doctorService.getAllDoctors()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public Doctor getDoctorById(@PathVariable Long id) {
-        return doctorService.getDoctorById(id);
+    public DoctorResponse getDoctorById(
+            @PathVariable Long id) {
+
+        Doctor doctor = doctorService.getDoctorById(id);
+
+        return toResponse(doctor);
     }
 
     @PostMapping
-    public Doctor addDoctor(@RequestBody Doctor doctor) {
-        return doctorService.addDoctor(doctor);
+    public DoctorResponse addDoctor(
+            @RequestBody Doctor doctor) {
+
+        Doctor savedDoctor = doctorService.addDoctor(doctor);
+
+        return toResponse(savedDoctor);
     }
 
     @PutMapping("/{id}")
-    public Doctor updateDoctor(
+    public DoctorResponse updateDoctor(
             @PathVariable Long id,
             @RequestBody Doctor doctor) {
 
-        return doctorService.updateDoctor(id, doctor);
+        Doctor updatedDoctor =
+                doctorService.updateDoctor(id, doctor);
+
+        return toResponse(updatedDoctor);
     }
 
     @DeleteMapping("/{id}")
     public void deleteDoctor(@PathVariable Long id) {
         doctorService.deleteDoctor(id);
+    }
+
+    private DoctorResponse toResponse(Doctor doctor) {
+
+        return new DoctorResponse(
+                doctor.getId(),
+                doctor.getName(),
+                doctor.getSpecialization());
     }
 }

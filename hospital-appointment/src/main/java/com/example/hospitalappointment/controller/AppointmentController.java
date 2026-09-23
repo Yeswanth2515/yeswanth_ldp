@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.hospitalappointment.dto.AppointmentResponse;
 import com.example.hospitalappointment.entity.Appointment;
 import com.example.hospitalappointment.service.AppointmentService;
 
@@ -22,43 +23,76 @@ public class AppointmentController {
 
     public AppointmentController(
             AppointmentService appointmentService) {
+
         this.appointmentService = appointmentService;
     }
 
     @GetMapping
-    public List<Appointment> getAllAppointments() {
-        return appointmentService.getAllAppointments();
+    public List<AppointmentResponse> getAllAppointments() {
+
+        return appointmentService.getAllAppointments()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public Appointment getAppointmentById(
+    public AppointmentResponse getAppointmentById(
             @PathVariable Long id) {
-        return appointmentService.getAppointmentById(id);
+
+        Appointment appointment =
+                appointmentService.getAppointmentById(id);
+
+        return toResponse(appointment);
     }
 
     @PostMapping
-    public Appointment bookAppointment(
+    public AppointmentResponse bookAppointment(
             @RequestBody Appointment appointment) {
-        return appointmentService.bookAppointment(appointment);
+
+        Appointment savedAppointment =
+                appointmentService.bookAppointment(appointment);
+
+        return toResponse(savedAppointment);
     }
 
     @PutMapping("/{id}/status")
-    public Appointment updateStatus(
+    public AppointmentResponse updateStatus(
             @PathVariable Long id,
             @RequestBody String status) {
-        return appointmentService.updateStatus(id, status);
+
+        Appointment updatedAppointment =
+                appointmentService.updateStatus(id, status);
+
+        return toResponse(updatedAppointment);
     }
 
     @DeleteMapping("/{id}")
     public void deleteAppointment(
             @PathVariable Long id) {
+
         appointmentService.deleteAppointment(id);
     }
 
     @GetMapping("/doctor/{doctorId}")
-    public List<Appointment> getAppointmentsByDoctorId(
+    public List<AppointmentResponse> getAppointmentsByDoctorId(
             @PathVariable Long doctorId) {
+
         return appointmentService
-                .getAppointmentsByDoctorId(doctorId);
+                .getAppointmentsByDoctorId(doctorId)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    private AppointmentResponse toResponse(
+            Appointment appointment) {
+
+        return new AppointmentResponse(
+                appointment.getId(),
+                appointment.getPatientName(),
+                appointment.getDoctorId(),
+                appointment.getAppointmentDate(),
+                appointment.getStatus());
     }
 }
