@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.hospitalappointment.dto.AppointmentRequest;
 import com.example.hospitalappointment.dto.AppointmentResponse;
 import com.example.hospitalappointment.entity.Appointment;
 import com.example.hospitalappointment.service.AppointmentService;
@@ -46,15 +47,22 @@ public class AppointmentController {
         return toResponse(appointment);
     }
 
-    @PostMapping
-    public AppointmentResponse bookAppointment(
-            @RequestBody Appointment appointment) {
+@PostMapping
+public AppointmentResponse bookAppointment(
+        @RequestBody AppointmentRequest request) {
 
-        Appointment savedAppointment =
-                appointmentService.bookAppointment(appointment);
+    Appointment appointment = new Appointment(
+            null,
+            request.getPatientName(),
+            request.getDoctorId(),
+            request.getAppointmentDate(),
+            request.getStatus());
 
-        return toResponse(savedAppointment);
-    }
+    Appointment savedAppointment =
+            appointmentService.bookAppointment(appointment);
+
+    return toResponse(savedAppointment);
+}
 
     @PutMapping("/{id}/status")
     public AppointmentResponse updateStatus(

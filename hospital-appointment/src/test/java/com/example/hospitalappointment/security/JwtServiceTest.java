@@ -2,6 +2,7 @@ package com.example.hospitalappointment.security;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Base64;
@@ -24,8 +25,8 @@ class JwtServiceTest {
 
         String token = jwtService.generateToken("admin");
 
-        assertTrue(token != null);
-        assertTrue(!token.isEmpty());
+        assertNotNull(token);
+        assertFalse(token.isEmpty());
     }
 
     @Test
@@ -65,9 +66,7 @@ class JwtServiceTest {
     void shouldReturnFalseForInvalidToken() {
 
         boolean result =
-                jwtService.isTokenValid(
-                        "invalid-token",
-                        "admin");
+                jwtService.isTokenValid("invalid-token", "admin");
 
         assertFalse(result);
     }

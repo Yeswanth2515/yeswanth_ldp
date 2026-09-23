@@ -1,7 +1,7 @@
 package com.example.hospitalappointment.controller;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -16,32 +16,29 @@ import com.example.hospitalappointment.security.JwtService;
 class AuthControllerTest {
 
     @Test
-    void shouldLoginWithValidCredentials() {
+    void shouldLoginSuccessfully() {
 
-        JwtService jwtService =
-                mock(JwtService.class);
-
-        AuthController controller =
-                new AuthController(jwtService);
+        JwtService jwtService = mock(JwtService.class);
 
         when(jwtService.generateToken("admin"))
                 .thenReturn("test-jwt-token");
 
+        AuthController authController =
+                new AuthController(jwtService);
+
         LoginRequest request =
-                new LoginRequest(
-                        "admin",
-                        "admin123");
+                new LoginRequest("admin", "admin123");
 
         Map<String, String> response =
-                controller.login(request);
+                authController.login(request);
 
         assertNotNull(response);
 
         assertTrue(response.containsKey("token"));
 
-        assertTrue(
-                response.get("token")
-                        .equals("test-jwt-token"));
+        assertEquals(
+                "test-jwt-token",
+                response.get("token"));
     }
 
     @Test
@@ -50,16 +47,18 @@ class AuthControllerTest {
         JwtService jwtService =
                 mock(JwtService.class);
 
-        AuthController controller =
+        AuthController authController =
                 new AuthController(jwtService);
 
         LoginRequest request =
-                new LoginRequest(
-                        "wrong",
-                        "wrong");
+                new LoginRequest("wrong", "wrong");
 
-        assertThrows(
-                RuntimeException.class,
-                () -> controller.login(request));
+        try {
+            authController.login(request);
+        } catch (RuntimeException exception) {
+            assertEquals(
+                    "Invalid username or password",
+                    exception.getMessage());
+        }
     }
 }

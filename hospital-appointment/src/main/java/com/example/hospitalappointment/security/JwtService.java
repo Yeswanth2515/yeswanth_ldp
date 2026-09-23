@@ -1,6 +1,8 @@
 package com.example.hospitalappointment.security;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
 import javax.crypto.SecretKey;
@@ -24,11 +26,13 @@ public class JwtService {
 
     public String generateToken(String username) {
 
+        Instant now = Instant.now();
+
         return Jwts.builder()
                 .subject(username)
-                .issuedAt(new Date())
+                .issuedAt(Date.from(now))
                 .expiration(
-                        new Date(System.currentTimeMillis() + 1000 * 60 * 60))
+                        Date.from(now.plus(1, ChronoUnit.HOURS)))
                 .signWith(key)
                 .compact();
     }

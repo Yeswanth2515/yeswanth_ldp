@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.example.hospitalappointment.exception.InvalidCredentialsException;
 import com.example.hospitalappointment.dto.LoginRequest;
 import com.example.hospitalappointment.security.JwtService;
 
@@ -27,7 +27,8 @@ public class AuthController {
         if (!"admin".equals(request.getUsername())
                 || !"admin123".equals(request.getPassword())) {
 
-            throw new RuntimeException("Invalid username or password");
+            throw new InvalidCredentialsException(
+                    "Invalid username or password");
         }
 
         String token = jwtService.generateToken(

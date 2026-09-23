@@ -1,6 +1,7 @@
 package com.example.hospitalappointment.exception;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,13 +16,28 @@ public class GlobalExceptionHandler {
             ResourceNotFoundException exception) {
 
         ErrorResponse errorResponse = new ErrorResponse(
-                LocalDateTime.now(),
+                LocalDateTime.now(ZoneOffset.UTC),
                 HttpStatus.NOT_FOUND.value(),
                 "Not Found",
                 exception.getMessage());
 
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
+                .body(errorResponse);
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidCredentials(
+            InvalidCredentialsException exception) {
+
+        ErrorResponse errorResponse = new ErrorResponse(
+                LocalDateTime.now(ZoneOffset.UTC),
+                HttpStatus.UNAUTHORIZED.value(),
+                "Unauthorized",
+                exception.getMessage());
+
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
                 .body(errorResponse);
     }
 }
