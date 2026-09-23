@@ -4,11 +4,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Base64;
+
 import org.junit.jupiter.api.Test;
+
+import io.jsonwebtoken.Jwts;
 
 class JwtServiceTest {
 
-    private final JwtService jwtService = new JwtService();
+    private final String testSecret =
+            Base64.getEncoder().encodeToString(
+                    Jwts.SIG.HS256.key().build().getEncoded());
+
+    private final JwtService jwtService =
+            new JwtService(testSecret);
 
     @Test
     void shouldGenerateToken() {
