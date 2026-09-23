@@ -3,7 +3,6 @@ package com.example.hospitalappointment.security;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Date;
 
 import javax.crypto.SecretKey;
 
@@ -28,11 +27,13 @@ public class JwtService {
 
         Instant now = Instant.now();
 
+        Instant expirationTime =
+                now.plus(1, ChronoUnit.HOURS);
+
         return Jwts.builder()
                 .subject(username)
-                .issuedAt(Date.from(now))
-                .expiration(
-                        Date.from(now.plus(1, ChronoUnit.HOURS)))
+                .claim("iat", now.getEpochSecond())
+                .claim("exp", expirationTime.getEpochSecond())
                 .signWith(key)
                 .compact();
     }
