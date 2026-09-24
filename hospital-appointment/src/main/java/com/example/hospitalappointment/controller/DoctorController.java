@@ -16,8 +16,11 @@ import com.example.hospitalappointment.dto.DoctorResponse;
 import com.example.hospitalappointment.entity.Doctor;
 import com.example.hospitalappointment.service.DoctorService;
 
+import lombok.extern.slf4j.Slf4j;
+
 @RestController
 @RequestMapping("/doctors")
+@Slf4j
 public class DoctorController {
 
     private final DoctorService doctorService;
@@ -29,6 +32,8 @@ public class DoctorController {
     @GetMapping
     public List<DoctorResponse> getAllDoctors() {
 
+        log.info("Fetching all doctors");
+
         return doctorService.getAllDoctors()
                 .stream()
                 .map(this::toResponse)
@@ -39,6 +44,8 @@ public class DoctorController {
     public DoctorResponse getDoctorById(
             @PathVariable Long id) {
 
+        log.info("Fetching doctor with id: {}", id);
+
         Doctor doctor = doctorService.getDoctorById(id);
 
         return toResponse(doctor);
@@ -48,12 +55,18 @@ public class DoctorController {
     public DoctorResponse addDoctor(
             @RequestBody DoctorRequest request) {
 
+        log.info("Adding new doctor: {}",
+                request.getName());
+
         Doctor doctor = new Doctor(
                 null,
                 request.getName(),
                 request.getSpecialization());
 
         Doctor savedDoctor = doctorService.addDoctor(doctor);
+
+        log.info("Doctor added successfully with id: {}",
+                savedDoctor.getId());
 
         return toResponse(savedDoctor);
     }
@@ -63,6 +76,8 @@ public class DoctorController {
             @PathVariable Long id,
             @RequestBody DoctorRequest request) {
 
+        log.info("Updating doctor with id: {}", id);
+
         Doctor doctor = new Doctor(
                 id,
                 request.getName(),
@@ -71,12 +86,21 @@ public class DoctorController {
         Doctor updatedDoctor =
                 doctorService.updateDoctor(id, doctor);
 
+        log.info("Doctor updated successfully with id: {}",
+                id);
+
         return toResponse(updatedDoctor);
     }
 
     @DeleteMapping("/{id}")
     public void deleteDoctor(@PathVariable Long id) {
+
+        log.info("Deleting doctor with id: {}", id);
+
         doctorService.deleteDoctor(id);
+
+        log.info("Doctor deleted successfully with id: {}",
+                id);
     }
 
     private DoctorResponse toResponse(Doctor doctor) {

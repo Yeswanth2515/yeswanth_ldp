@@ -9,12 +9,16 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Component
+@Slf4j
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
@@ -36,6 +40,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (authorizationHeader == null
                 || !authorizationHeader.startsWith("Bearer ")) {
 
+            log.debug(
+                    "No Bearer token found for request: {} {}",
+                    request.getMethod(),
+                    request.getRequestURI());
+
             filterChain.doFilter(request, response);
             return;
         }
@@ -46,7 +55,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
             username = jwtService.extractUsername(token);
+
+            log.debug(
+                    "JWT username extracted successfully: {}",
+                    username);
+
         } catch (Exception exception) {
+
+            log.warn(
+                    "Invalid JWT received for request: {} {}",
+                    request.getMethod(),
+                    request.getRequestURI());
+
             filterChain.doFilter(request, response);
             return;
         }
@@ -60,7 +80,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     .roles("ADMIN")
                     .build();
 
-            if (jwtService.isTokenValid(token, userDetails.getUsername())) {
+            if (jwtService.isTokenValid(
+                    token,
+                    userDetails.getUsername())) {
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
@@ -71,6 +93,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder
                         .getContext()
                         .setAuthentication(authentication);
+
+                log.info(
+                        "JWT authentication successful for username: {}",
+                        username);
+
+            } else {
+
+                log.warn(
+                        "JWT validation failed for username: {}",
+                        username);
             }
         }
 
