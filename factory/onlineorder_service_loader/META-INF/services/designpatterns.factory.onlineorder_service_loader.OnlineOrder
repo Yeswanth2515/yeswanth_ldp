@@ -1,0 +1,3 @@
+designpatterns.factory.onlineorder_service_loader.FoodOrder
+designpatterns.factory.onlineorder_service_loader.ClothingOrder
+designpatterns.factory.onlineorder_service_loader.ElectronicsOrder
