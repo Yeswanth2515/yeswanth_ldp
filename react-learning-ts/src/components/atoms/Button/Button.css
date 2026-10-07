@@ -1,0 +1,20 @@
+.button{
+    padding:10px 20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.button-primary {
+    background: royalblue;
+}
+
+.button-secondary {
+    background: gray;
+    color:black;
+}
+
+.button-danger {
+    background: crimson;
+}

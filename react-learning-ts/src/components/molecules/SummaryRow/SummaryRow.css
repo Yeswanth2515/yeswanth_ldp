@@ -1,0 +1,17 @@
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0;
+}
+
+.label {
+  color: #b8b8b8;
+  font-size: 16px;
+}
+
+.value {
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}

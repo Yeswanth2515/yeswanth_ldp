@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="restaurant.css">
+    <title>Restaurant Billing</title>
+</head>
+<body>
+    <div id="heading"><h1>Restaurant Billing App</h1></div>
+    <div id="container">
+        <div id="tables">
+            <h3>Tables</h3>
+            <input type="text" id="tableSearch" placeholder="Search Table Number">
+            <div id="tablesContainer"></div>
+        </div>
+        <div id="menu">
+            <h3>Menu</h3>
+            <input type="text" id="menuSearch" placeholder="Search for dishes">
+            <div id="menuContainer"></div>
+        </div>
+    </div>
+     <div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal">&times</span>
+        <h2 id="modalTitle"></h2>
+        <div id="orderList"></div>
+        <h3 id="modalTotal"></h3>
+        <button id="generateBill">Generate Bill</button>
+    </div>
+</div>
+    <script src="tables-menu.js"></script>
+    <script src="restaurant.js"></script>
+</body>
+</html>

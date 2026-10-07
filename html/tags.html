@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" href="style.css">
+    <title>HTML TAGS</title>
+</head>
+<body>
+    <div id="why">
+        <h2>Learning new tags in HTML</h2>
+        <p>All the tags</p>
+    </div>
+    <header>
+        <h1 class="title">HTML</h1>
+    </header>
+    <nav>
+    <a href="#why">Home</a>
+
+    <a href="#table">Tables</a>
+
+    <a href="#forms">Forms</a>
+
+    <a href="#links">Links</a>
+
+    <a href="#cards">Grid</a>
+    </nav>
+    <main>
+    <p id="intro" class="text" style="color:red;">Hello</p>
+    <div class="demo">
+    HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML HTML
+    </div>
+    <section id="headings">
+    <h1>hi</h1>
+    <h2>hi</h2>
+    <h3>hi</h3>
+    <h4>hi</h4>
+    <h5>hi</h5>
+    <h6>hi</h6>
+    </section>
+    <p>Hi<br> This is Yeswanth </p>
+    <p>Learning </p><hr><p> html</p>
+    <p><b>Bold</b></p>
+    <p><strong>Html</strong> is the first step in web-development</p>
+    <i>HTML is the first step in web-development</i><br>
+    <em>HTML is the first step in web-development</em><br>
+    <u>HTML is the first step in web-development</u>
+    <p>HTML is the first step in <mark>web-development</mark></p>
+    <p><del>python</del>HTML is the first step in web-development</p>
+    <p>H<sub>2</sub>O</p>
+    <p>x<sup>2</sup></p>
+    <p><code>print("Hello")</code></p>
+    <blockquote>
+    Practice makes man perfect
+    </blockquote>
+    <p>I am <q>Yeswanth</q></p>
+    <abbr title="Hyper Text Markup Language">
+    HTML
+    </abbr>
+    <p>I love <span style="color:red;">HTML</span>.</p>
+    <aside>
+    <h3>Ordered list</h3>
+    <ol>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ol>
+    <ol type="A">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ol>
+    <h3>Unordered list</h3>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+    </aside>
+    <section id="table">
+    <table border="1" width= "300"cellpadding="10" cellspacing="10">
+        <caption>Table</caption>
+        <thead>
+        <tr>
+            <th colspan="2">Data</th>
+        </tr>
+        <tr id="th">
+            <th>Name</th>
+            <th>Age</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Yeswanth</td>
+            <td>21</td>
+        </tr>
+
+        <tr>
+            <td>Dhanya</td>
+            <td>20</td>
+        </tr>
+        </tbody>
+        <tfoot>
+            <td>Number of students</td>
+            <td>2</td>
+        </tfoot>
+    </table>
+</section>
+    <br>
+    <h2>display: flex</h2>
+
+<div class="flex-box">
+    <div>HTML</div>
+    <div>CSS</div>
+    <div>Python</div>
+</div>
+
+<hr>
+
+<h2>display: inline-flex</h2>
+
+<div class="inline-flex-box">
+    <div>HTML</div>
+    <div>CSS</div>
+    <div>Python</div>
+</div>
+
+<p>This paragraph comes after inline-flex.</p>
+<br>
+    <section id="forms">
+    <form action ="#" method="post">
+        <fieldset>
+        <label for="fullname">Fullname:</label>
+        <input type="text" id="fullname" name="fullname" maxlength="30" required>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password">
+        </fieldset>
+        <br>
+        <fieldset>
+        <legend>Personal Details</legend>
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="name">
+        <br>
+        <label for="age">Age</label>
+        <input type="number" name="age" id="age" >
+        <br>
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" name="dob">
+        <br>
+        </fieldset>
+        <br>
+        <fieldset>
+        <legend>Gender</legend>
+        <label for="male">Male</label>
+        <input type="radio" id="male" name="gender">
+
+        <label for="female">Female</label>
+        <input type="radio" id="female" name="gender">
+        <br>
+        <label for="color">Favorite Color</label>
+        <input type="color" id="color" name="color">
+        </fieldset>
+        <br>
+        <fieldset>
+        <legend>Skills</legend>
+        <input type="checkbox" id="html" name="skills">
+        <label for="html">HTML</label>
+        <input type="checkbox" id="css" name="skills">
+        <label for="css">CSS</label>
+        <input type="checkbox" id="js" name="skills">
+        <label for="js">JS</label>
+        </fieldset>
+        <br>
+        <fieldset>
+            <legend>Course</legend>
+            <label for="course">Course:</label>
+            <select id="course" >
+                <option>HTML</option>
+                <option>CSS</option>
+                <option>JS</option>
+            </select>
+            <br>
+            <label for="resume">Resume</label>
+            <input  type="file" id="resume" name="resume">
+            <label for="experience">Experience:</label>
+            <input type="range" id="experience" name="experience" min="0" max="10">
+       </fieldset>
+       <br>
+       <fieldset>
+        <legend>Feedback</legend>
+        <label for="feedback">Feedback</label>
+        <textarea id="feedback" name="feedback" rows="5" cols="40"></textarea>
+       </fieldset>
+       <input type="submit" value="submit">
+       <input type="reset" value="clear form">
+    </form>
+    </section>
+    <section id="image">
+    <h1>Images</h1>
+    <img src="https://picsum.photos/600/400" alt="image" width="350px" height="300px">
+    <figcaption id="figcap">Sample image</figcaption>
+    </section>
+    <h1>Audio</h1>
+    <audio id="aud" controls>
+        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+    </audio>
+    <h1>Video</h1>
+    <video id="vid"controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    <br>
+    <section id="links">
+    <h1>Link tags</h1>
+    <a href="https://www.google.com" target="_blank">Google</a>
+    <br>
+    <a href="#why">Go to what am I learning</a>
+    <br>
+    <a href="mailto:yeswanthchowdary1500@gmail.com">Send Email</a>
+    <br>
+    <a href="tel:+918328466194">Mobile</a>
+    </section>
+    <div id="cards">
+    <h1>Grid Layout</h1><br>
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JS</div>
+    <div class="card">Python</div>
+    </div>
+    <div class="box1">Content Box</div>
+    <div class="box2">Border Box</div>
+    </main>
+    <footer >
+        <p>Completed</p>
+    </footer>
+</body>
+</html>

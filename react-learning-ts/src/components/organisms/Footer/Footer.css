@@ -1,0 +1,11 @@
+.Footer{
+    margin:0;
+}
+.Footer-primary{
+    background:white;
+    color:black;
+}
+.Footer-secondary{
+    background:black;
+    color:white;
+}

@@ -1,0 +1,10 @@
+.candidate-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.candidate-action {
+  display: flex;
+  justify-content: center; /* or flex-end */
+}
