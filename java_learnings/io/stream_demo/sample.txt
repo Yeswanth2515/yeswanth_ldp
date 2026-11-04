@@ -1,0 +1,2 @@
+Hello Java IO
+This file is used for learning streams.
