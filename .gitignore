@@ -1,4 +1,4 @@
-﻿# ==============================
+# ==============================
 # Node.js / React / Frontend
 # ==============================
 node_modules/
@@ -43,12 +43,14 @@ env/
 *.jar
 *.war
 *.ear
+*.s
 hs_err_pid*
 
 # ==============================
 # Maven / Spring Boot
 # ==============================
 target/
+out/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup
