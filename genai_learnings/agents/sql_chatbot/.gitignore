@@ -24,3 +24,4 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+retail_store_db_backup.sql
