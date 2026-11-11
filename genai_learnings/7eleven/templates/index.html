@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand-icon">▤</div><h1>Product Assistant</h1><span class="topbar-note">7-Eleven catalogue</span></header>
+<main class="chat-shell">
+  <section id="messages" class="messages" aria-live="polite">
+    <div class="message-row assistant-row"><div class="avatar bot-avatar">✦</div><div class="message-content"><div class="bubble assistant-bubble">👋 Hi there! I'm your product assistant. What are you looking for today?<div class="suggestions"><button class="suggestion" data-query="pepperoni pizza slice" type="button">Pepperoni pizza</button><button class="suggestion" data-query="something cheesy for a quick snack" type="button">Cheesy snack</button><button class="suggestion" data-query="hot food under $4" type="button">Hot food under $4</button></div></div><time></time></div></div>
+  </section>
+  <form id="chat-form" class="composer"><label class="sr-only" for="message-input">Type your message</label><input id="message-input" name="message" placeholder="Ask for a product, category, brand, or budget..." autocomplete="off" required><button id="send-button" aria-label="Send message" type="submit">➤</button></form>
+  <p class="footer-note">Keyword matching + vector similarity + hybrid ranking</p>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

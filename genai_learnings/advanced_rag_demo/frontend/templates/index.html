@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Discovery Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Laptop Discovery Assistant home">
+                <span class="brand-icon">▣</span>
+                <span>Laptop<span class="brand-light">Finder</span></span>
+            </a>
+            <span class="status"><span class="status-dot"></span> Local RAG assistant</span>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="eyebrow">YOUR PERSONAL LAPTOP DISCOVERY ASSISTANT</div>
+                <h1>Find the laptop that<br><span>fits the way you work.</span></h1>
+                <p>Describe what you need in your own words. I'll search the laptop catalog and rank the closest matches.</p>
+            </section>
+
+            <section class="search-panel" aria-label="Laptop search">
+                <label for="query">What are you looking for?</label>
+                <textarea id="query" rows="3" placeholder="e.g. I need a laptop for Python development, machine learning and daily office work under ₹80,000..."></textarea>
+                <div class="search-controls">
+                    <div class="field-group">
+                        <label for="maxLaptop">Laptops to show</label>
+                        <input id="maxLaptop" type="number" min="1" max="50" value="{{ default_max_laptops }}">
+                    </div>
+                    <div class="field-group">
+                        <label for="retrievalCount">Candidates before reranking</label>
+                        <input id="retrievalCount" type="number" min="1" max="100" value="{{ default_retrieval_count }}">
+                    </div>
+                    <button id="searchButton" class="search-button" type="button">Find laptops <span>→</span></button>
+                </div>
+                <p class="helper">Results are retrieved from your local Milvus catalog and reranked with a cross-encoder.</p>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-heading">
+                    <div>
+                        <div class="eyebrow">YOUR MATCHES</div>
+                        <h2>Recommended laptops</h2>
+                    </div>
+                    <span id="resultCount" class="result-count"></span>
+                </div>
+                <div id="resultsGrid" class="results-grid"></div>
+            </section>
+
+            <section id="emptyState" class="empty-state">
+                <div class="empty-icon">⌕</div>
+                <h3>Your next laptop starts here</h3>
+                <p>Try searching by budget, use case, processor, RAM, graphics or a combination of requirements.</p>
+            </section>
+
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <span>Searching and ranking laptops...</span>
+            </div>
+            <div id="errorMessage" class="error-message hidden" role="alert"></div>
+        </main>
+        <footer>Powered by local embeddings · Milvus Lite · Cross-encoder reranking</footer>
+    </div>
+
+    <div id="detailsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-backdrop" data-close="true"></div>
+        <section class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <div class="eyebrow">FULL PRODUCT RECORD</div>
+                    <h2 id="modalTitle">Laptop details</h2>
+                </div>
+                <button id="closeModal" class="icon-button" type="button" aria-label="Close details">×</button>
+            </div>
+            <div class="modal-toolbar">
+                <span>JSON</span>
+                <button id="copyJson" class="copy-button" type="button">Copy JSON</button>
+            </div>
+            <pre id="jsonContent" class="json-content"></pre>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

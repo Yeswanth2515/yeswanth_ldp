@@ -1,0 +1,7 @@
+Transformers and Large Language Models
+
+A Transformer is a neural network architecture that uses attention mechanisms to process sequences of tokens.
+
+Large Language Models are trained on large amounts of text and can perform tasks such as summarization, question answering, and text generation.
+
+Sentence embeddings represent sentences as numerical vectors. These vectors can be compared using cosine similarity to estimate how similar their representations are.

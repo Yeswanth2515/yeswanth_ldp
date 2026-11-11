@@ -84,3 +84,25 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+# ==============================
+# GenAI generated files
+# ==============================
+/genai_learnings/.venv/
+/genai_learnings/.venv313/
+genai_learnings/**/chroma_db/
+genai_learnings/**/*.db/
+genai_learnings/**/*.sqlite3
+genai_learnings/**/*.bin
+genai_learnings/**/*.parquet
+genai_learnings/**/*.idx
+genai_learnings/**/*.npy
+
+# Exclude design patterns folder
+/designpatterns/
+
+# Generated embedding visualization data
+/genai_learnings/embeddings/vectors.tsv
+
+# Large source documents - keep locally, exclude from GitHub
+/genai_learnings/agents/conversational_qa_agent/data/nvidia_annual_report.pdf
+/genai_learnings/business_analysis_rag/documents/financial_reports/reliance_annual_report_2025_26.pdf

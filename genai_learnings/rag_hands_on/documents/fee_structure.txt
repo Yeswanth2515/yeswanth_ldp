@@ -1,0 +1,18 @@
+University Fee Structure
+
+The annual tuition fee for the B.Tech Computer Science
+program is INR 120000.
+
+The annual tuition fee for the B.Tech Electronics
+program is INR 110000.
+
+The annual tuition fee for the B.Tech Mechanical
+program is INR 100000.
+
+The hostel fee is INR 60000 per academic year.
+
+Students must pay the admission fee of INR 10000
+during the initial admission process.
+
+All fees are subject to the university's official
+fee regulations.

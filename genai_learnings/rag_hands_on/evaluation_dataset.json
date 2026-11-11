@@ -1,0 +1,38 @@
+
+[
+  {
+    "question": "What is the annual tuition fee for Computer Science?",
+    "ground_truth": "The annual tuition fee for Computer Science is INR 120000.",
+    "contexts": [
+      "The annual tuition fee for the Computer Science programme is INR 120000."
+    ]
+  },
+  {
+    "question": "What is the annual hostel fee?",
+    "ground_truth": "The annual hostel fee is INR 60000.",
+    "contexts": [
+      "The annual hostel fee is INR 60000."
+    ]
+  },
+  {
+    "question": "What scholarship is available for a student scoring 92%?",
+    "ground_truth": "A student scoring 92% may receive a 50% tuition fee scholarship.",
+    "contexts": [
+      "Students scoring 90% or above receive a 50% tuition fee scholarship."
+    ]
+  },
+  {
+    "question": "What scholarship is available for a student scoring 85%?",
+    "ground_truth": "A student scoring 85% may receive a 25% tuition fee scholarship.",
+    "contexts": [
+      "Students scoring between 80% and 89% receive a 25% tuition fee scholarship."
+    ]
+  },
+  {
+    "question": "Does the scholarship cover hostel fees?",
+    "ground_truth": "No. The scholarship applies only to tuition fees and does not cover hostel fees.",
+    "contexts": [
+      "Scholarships apply only to tuition fees. Hostel fees and other additional charges are not covered."
+    ]
+  }
+]

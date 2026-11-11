@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Reliance Business Analyst</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">R</div><div><strong>RIL Analyst</strong><span>Business intelligence assistant</span></div></div>
+      <button class="new-chat" id="newChat">＋&nbsp; New conversation</button>
+      <div class="side-label">TRY ASKING</div>
+      <button class="suggestion" data-question="What are the major business areas of Reliance Industries Limited?">Major business areas <span>↗</span></button>
+      <button class="suggestion" data-question="What were Reliance Industries Limited's consolidated revenue, cash profit and net profit for FY 2025-26?">FY 2025–26 financial results <span>↗</span></button>
+      <button class="suggestion" data-question="What are Reliance's major AI partnerships and their purposes?">AI partnerships <span>↗</span></button>
+      <button class="suggestion" data-question="What are Reliance's initiatives in green hydrogen, green ammonia and renewable energy?">New energy initiatives <span>↗</span></button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Local RAG system <small>Milvus · Ollama</small></div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar"><div><span class="eyebrow">RELIANCE INDUSTRIES LIMITED</span><h1>Business Analysis Assistant</h1></div><div class="model-pill"><span class="status-dot"></span> Local model · Llama 3.2</div></header>
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h2>What would you like to know?</h2>
+          <p>Ask questions about Reliance's businesses, financial performance, partnerships and strategic initiatives. Answers are grounded in the documents in the RAG knowledge base.</p>
+          <div class="prompt-grid">
+            <button data-question="What are the major business areas of Reliance Industries Limited?"><b>Business overview</b><span>Explore Reliance's major business areas</span></button>
+            <button data-question="What were Reliance Industries Limited's consolidated revenue, cash profit and net profit for FY 2025-26?"><b>Financial performance</b><span>Review FY 2025–26 results</span></button>
+            <button data-question="What are Reliance's major AI partnerships and their purposes?"><b>AI partnerships</b><span>Understand strategic collaborations</span></button>
+            <button data-question="What are Reliance's initiatives in green hydrogen, green ammonia and renewable energy?"><b>New energy</b><span>Explore energy transition initiatives</span></button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+      <footer class="composer-wrap">
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Ask a question about Reliance Industries..." aria-label="Your question"></textarea>
+          <button id="sendButton" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <div class="composer-note">AI-generated answers may contain errors. Verify important figures against the original reports.</div>
+      </footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

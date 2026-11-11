@@ -1,0 +1,67 @@
+[
+    {
+        "question": "What is the annual tuition fee for Computer Science?",
+        "ground_truth": "The annual tuition fee for Computer Science is INR 120000.",
+        "reference_contexts": [
+            "The annual tuition fee for the Computer Science programme is INR 120000."
+        ],
+        "retrieved_contexts": [
+            "University Fee Structure\n\nThe annual tuition fee for the B.Tech Computer Science\nprogram is INR 120000.\n\nThe annual tuition fee for the B.Tech Electronics\nprogram is INR 110000.\n\nThe annual tuition fee for the B.Tech Mechanical\nprogram is INR 100000.\n\nThe hostel fee is INR 60000 per academic year.",
+            "Students who achieve an aggregate percentage between\n80% and 89% may receive a 25% tuition fee scholarship.\n\nStudents must submit their academic certificates\nto apply for a scholarship.\n\nScholarships are reviewed every academic year.",
+            "The hostel fee is INR 60000 per academic year.\n\nStudents must pay the admission fee of INR 10000\nduring the initial admission process.\n\nAll fees are subject to the university's official\nfee regulations."
+        ],
+        "generated_answer": "The annual tuition fee for the B.Tech Computer Science program is INR 120000."
+    },
+    {
+        "question": "What is the annual hostel fee?",
+        "ground_truth": "The annual hostel fee is INR 60000.",
+        "reference_contexts": [
+            "The annual hostel fee is INR 60000."
+        ],
+        "retrieved_contexts": [
+            "The hostel fee is INR 60000 per academic year.\n\nStudents must pay the admission fee of INR 10000\nduring the initial admission process.\n\nAll fees are subject to the university's official\nfee regulations.",
+            "Scholarships are reviewed every academic year.\n\nA scholarship applies to tuition fees only.\nHostel fees and other additional charges are not covered.",
+            "University Fee Structure\n\nThe annual tuition fee for the B.Tech Computer Science\nprogram is INR 120000.\n\nThe annual tuition fee for the B.Tech Electronics\nprogram is INR 110000.\n\nThe annual tuition fee for the B.Tech Mechanical\nprogram is INR 100000.\n\nThe hostel fee is INR 60000 per academic year."
+        ],
+        "generated_answer": "The annual hostel fee is INR 60000."
+    },
+    {
+        "question": "What scholarship is available for a student scoring 92%?",
+        "ground_truth": "A student scoring 92% may receive a 50% tuition fee scholarship.",
+        "reference_contexts": [
+            "Students scoring 90% or above receive a 50% tuition fee scholarship."
+        ],
+        "retrieved_contexts": [
+            "Students who achieve an aggregate percentage between\n80% and 89% may receive a 25% tuition fee scholarship.\n\nStudents must submit their academic certificates\nto apply for a scholarship.\n\nScholarships are reviewed every academic year.",
+            "University Scholarship Policy\n\nThe university provides merit-based scholarships\nto eligible undergraduate students.\n\nStudents who achieve an aggregate percentage of\n90% or above may receive a 50% tuition fee scholarship.",
+            "Applicants must have studied Mathematics, Physics, and Chemistry.\n\nThe minimum required aggregate percentage is 60%.\n\nAdmission is based on the applicable entrance examination\nand the university's admission process."
+        ],
+        "generated_answer": "According to the context, students who achieve an aggregate percentage of 90% or above may receive a 50% tuition fee scholarship. Since the student scored 92%, which is above 90%, they are eligible for this scholarship."
+    },
+    {
+        "question": "What scholarship is available for a student scoring 85%?",
+        "ground_truth": "A student scoring 85% may receive a 25% tuition fee scholarship.",
+        "reference_contexts": [
+            "Students scoring between 80% and 89% receive a 25% tuition fee scholarship."
+        ],
+        "retrieved_contexts": [
+            "Students who achieve an aggregate percentage between\n80% and 89% may receive a 25% tuition fee scholarship.\n\nStudents must submit their academic certificates\nto apply for a scholarship.\n\nScholarships are reviewed every academic year.",
+            "University Scholarship Policy\n\nThe university provides merit-based scholarships\nto eligible undergraduate students.\n\nStudents who achieve an aggregate percentage of\n90% or above may receive a 50% tuition fee scholarship.",
+            "Applicants must have studied Mathematics, Physics, and Chemistry.\n\nThe minimum required aggregate percentage is 60%.\n\nAdmission is based on the applicable entrance examination\nand the university's admission process."
+        ],
+        "generated_answer": "Based on the context, a student scoring 85% is eligible for a 25% tuition fee scholarship."
+    },
+    {
+        "question": "Does the scholarship cover hostel fees?",
+        "ground_truth": "No. The scholarship applies only to tuition fees and does not cover hostel fees.",
+        "reference_contexts": [
+            "Scholarships apply only to tuition fees. Hostel fees and other additional charges are not covered."
+        ],
+        "retrieved_contexts": [
+            "Scholarships are reviewed every academic year.\n\nA scholarship applies to tuition fees only.\nHostel fees and other additional charges are not covered.",
+            "The hostel fee is INR 60000 per academic year.\n\nStudents must pay the admission fee of INR 10000\nduring the initial admission process.\n\nAll fees are subject to the university's official\nfee regulations.",
+            "University Scholarship Policy\n\nThe university provides merit-based scholarships\nto eligible undergraduate students.\n\nStudents who achieve an aggregate percentage of\n90% or above may receive a 50% tuition fee scholarship."
+        ],
+        "generated_answer": "Yes, the scholarship does cover tuition fees. It specifically states that the scholarship \"applies to tuition fees only\" and that it is a 50% tuition fee scholarship. However, it does not explicitly state that it covers hostel fees. The context only mentions that the hostel fee is INR 60000 per academic year, but does not mention the scholarship covering it."
+    }
+]

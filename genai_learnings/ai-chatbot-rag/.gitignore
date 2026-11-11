@@ -1,0 +1,41 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Streamlit
+.streamlit/config.toml
+
+# Chroma and generated databases
+chroma_db/
+*.sqlite
+*.sqlite3
+*.db
+
+# Downloaded models
+models/
+.cache/
+.cache_huggingface/
+
+# Temporary files
+pdf.pdf
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Backup files
+main_original.py

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Systems</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">AI</div>
+            <div>
+                <h1>Multi-Agent</h1>
+                <p>Agent Lab</p>
+            </div>
+        </div>
+
+        <div class="nav-title">AGENT ARCHITECTURES</div>
+
+        {% for key, agent in agents.items() %}
+        <a class="agent-link {% if active_agent == key %}active{% endif %}"
+           href="{{ url_for('agent_page', agent_type=key) }}">
+            <span class="agent-dot"></span>
+            <span>{{ agent.short_name }}</span>
+        </a>
+        {% endfor %}
+
+        <div class="sidebar-footer">
+            <div>Cloud LLM</div>
+            <strong>Gemini 3.5 Flash-Lite</strong>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">MULTI-AGENT SYSTEMS</div>
+                <h2 id="agent-title">{{ agents[active_agent].name if active_agent else "Choose an Agent" }}</h2>
+                <p id="agent-description">
+                    {{ agents[active_agent].description if active_agent else "Select an architecture from the left to open the same chatbot UI with a different agent workflow." }}
+                </p>
+            </div>
+            <div class="route-pill">
+                /agent/<span id="route-name">{{ active_agent if active_agent else "..." }}</span>
+            </div>
+        </header>
+
+        <section id="welcome" class="welcome {% if active_agent %}hidden{% endif %}">
+            <div class="welcome-card">
+                <div class="welcome-icon">✦</div>
+                <h3>One UI. Six Agent Architectures.</h3>
+                <p>
+                    The frontend stays the same. Changing the URL path loads a different
+                    multi-agent workflow in the Flask backend.
+                </p>
+                <div class="architecture-grid">
+                    {% for key, agent in agents.items() %}
+                    <a href="{{ url_for('agent_page', agent_type=key) }}" class="architecture-card">
+                        <span>{{ loop.index }}</span>
+                        <strong>{{ agent.name }}</strong>
+                        <small>{{ agent.description }}</small>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="chat-section" class="chat-section {% if not active_agent %}hidden{% endif %}">
+            <div id="messages" class="messages">
+                <div class="message assistant">
+                    <div class="avatar">AI</div>
+                    <div class="bubble">
+                        <div class="message-label">{{ agents[active_agent].short_name if active_agent else "Agent" }}</div>
+                        <p>
+                            Hello! I am the <strong>{{ agents[active_agent].name if active_agent else "selected agent" }}</strong>.
+                            Send me a request to run this workflow.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="chat-form" class="composer">
+                <textarea id="message-input"
+                          rows="3"
+                          placeholder="{{ agents[active_agent].placeholder if active_agent else 'Choose an agent first...' }}"
+                          {% if not active_agent %}disabled{% endif %}></textarea>
+                <div class="composer-bottom">
+                    <span class="hint">Runs through Gemini 3.5 Flash-Lite</span>
+                    <button id="send-button" type="submit" {% if not active_agent %}disabled{% endif %}>
+                        <span>Send</span>
+                        <span>➜</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script>
+    window.ACTIVE_AGENT = {{ active_agent|tojson }};
+    window.AGENTS = {{ agents|tojson }};
+</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
